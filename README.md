@@ -1,29 +1,26 @@
-# FAQS Chatbot 
+# FAQs Chatbot
 
-This project is a FastAPI backend for a college admissions assistant chatbot.
-It serves a frontend from `templates/index.html` and exposes a `/chat` endpoint for sending user questions to Google Gemini via the `google-genai` client.
+A simple FastAPI backend for a college admissions assistant chatbot.
+
+The backend serves the UI from `templates/index.html` and provides a `/chat` API endpoint that forwards questions to Google Gemini using `google-genai`.
 
 ## Requirements
 
 - Python 3.11+ (recommended)
-- `uvicorn` for running the FastAPI server
+- `uvicorn`
 - A Google Gemini API key stored in `.env`
 
 ## Installation
 
-1. Open a terminal in the project folder:
-   ```bash
-   cd C:/Users/Shivam/OneDrive/Desktop/Internship/Tasks/college-chatbot
-   ```
+Open a terminal in the project folder and install dependencies:
 
-2. Install the dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+```bash
+pip install -r requirements.txt
+```
 
 ## Environment
 
-Create a `.env` file in the project root with the following content:
+Create a `.env` file in the project root with:
 
 ```ini
 GEMINI_API_KEY=your_gemini_api_key_here
@@ -31,53 +28,67 @@ GEMINI_API_KEY=your_gemini_api_key_here
 
 Replace `your_gemini_api_key_here` with your actual Gemini API key.
 
-## Running the Backend
+## Run the Backend
 
-### Recommended (automatic reload)
+### Recommended
 
-Run with Uvicorn and import the app from `app.py`:
+Run Uvicorn with reload support:
 
 ```bash
 python -m uvicorn app:app --host 0.0.0.0 --port 5000 --reload
 ```
 
-### Direct Python run
+### Alternative
 
-The backend can also be started directly with:
+Run the app directly:
 
 ```bash
 python app.py
 ```
 
-If you get a warning about `reload` or `workers`, use the Uvicorn command above instead.
+> If you see a warning about `reload` or `workers`, use the Uvicorn command above.
 
 ## API Endpoints
 
 - `GET /`
-  - Serves the frontend HTML at `templates/index.html`
+  - Serves the frontend from `templates/index.html`
 - `POST /chat`
-  - Accepts a JSON body with `message` and `history`
-  - Example request:
-    ```json
-    {
-      "message": "How can I apply for admission?",
-      "history": []
-    }
-    ```
+  - Request body should include `message` and `history`
 
-## Accessing the App
+Example request:
 
-Open a browser and go to:
+```json
+{
+  "message": "How can I apply for admission?",
+  "history": []
+}
+```
+
+Example response:
+
+```json
+{
+  "reply": "..."
+}
+```
+
+## Open in Browser
+
+Visit:
 
 ```text
 http://127.0.0.1:5000/
 ```
 
+## Project Structure
+
+- `app.py` — FastAPI application and routes
+- `requirements.txt` — Python dependencies
+- `templates/index.html` — frontend UI
+- `.env` — environment variables (not checked into GitHub)
+
 ## Notes
 
-- The app uses the Gemini model through `google-genai`.
-- Make sure the `.env` file is present and `GEMINI_API_KEY` is set before starting the server.
-- The project structure is minimal:
-  - `app.py` — FastAPI application
-  - `requirements.txt` — Python dependencies
-  - `templates/index.html` — frontend UI
+- This project uses the Gemini model via the `google-genai` client.
+- Make sure `.env` exists before starting the server.
+- The server listens on port `5000` by default.
